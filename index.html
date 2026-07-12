@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para o Amor da Minha Vida 💜 Alice</title>
+  
+  <!-- Fontes Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#320c5a">
+  
+  <!-- SEO Tags -->
+  <meta name="description" content="Um jardim digital feito com todo o meu amor para você, Alice. Nosso amor é eterno.">
+  <meta property="og:title" content="Para o Amor da Minha Vida 💜 Alice">
+  <meta property="og:description" content="Uma carta de amor interativa com nossos momentos favoritos e nosso jardim secreto.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <!-- Canvas para partículas de fundo (Corações e Estrelas) -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Frase Flutuante Superior -->
+  <div class="frase-flutuante">Nosso amor é feito de eternidade 💜</div>
+
+  <!-- TELA INICIAL: O Envelope de Amor -->
+  <div class="tela-inicial" id="tela-inicial">
+    <div class="envelope-container" id="envelope-container" onclick="abrirEnvelope(event)">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter" onclick="lerCarta(event)">
+          <div class="letter-content">
+            <h3>Para: Lilica</h3>
+            <p>Preparei uma surpresa muito especial com todas as nossas memórias...</p>
+            <span class="clique-abrir">Toque na carta para ler 💌</span>
+          </div>
+        </div>
+        <div class="wax-seal">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+      </div>
+      <div class="envelope-shadow"></div>
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL: Scrapbook, Música, Carta, Contador e Segredo -->
+  <div class="pagina2" id="pagina2">
+    
+    <header class="header-romantico">
+      <h1 class="titulo-principal">Pra Você, Meu Amor <span class="heart-pulse">💜</span></h1>
+      <p class="subtitulo">Lilica, você é o meu melhor capítulo.</p>
+    </header>
+
+    <div class="grid-layout">
+      
+      <!-- Lado Esquerdo: Música e Galeria Polaroid -->
+      <div class="coluna-esquerda">
+        
+        <!-- Player de Música Customizado -->
+        <div class="card glass-card music-card">
+          <div class="card-header">
+            <i class="fa-solid fa-music icon-glow"></i>
+            <h3>Nossa Trilha Sonora</h3>
+          </div>
+          <div class="music-player-wrapper">
+            <iframe src="https://open.spotify.com/embed/track/7HX9fGR4ETkpYTyW1NbhcZ?utm_source=generator&theme=0&si=56e8d316002b4e5a" width="100%" height="352" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy"></iframe>
+          </div>
+          <div class="visualizer-container">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+
+        <!-- Polaroid Scrapbook Stack -->
+        <div class="card glass-card gallery-card">
+          <div class="card-header">
+            <i class="fa-solid fa-camera-retro icon-glow"></i>
+            <h3>Nossas Memórias</h3>
+          </div>
+          <div class="scrapbook-container">
+            <div class="polaroid-stack" id="polaroid-stack">
+              <!-- Foto 1 -->
+              <div class="polaroid-card active" onclick="proximaFoto()">
+                <div class="polaroid-img-frame">
+                  <img src="fotos/foto1.jpg" alt="Momento com você 1" onerror="this.src='https://picsum.photos/id/1004/500/600'">
+                </div>
+                <div class="polaroid-caption">Aquele sorriso que mudou o meu mundo... 💖</div>
+              </div>
+              <!-- Foto 2 -->
+              <div class="polaroid-card" onclick="proximaFoto()">
+                <div class="polaroid-img-frame">
+                  <img src="fotos/foto2.jpg" alt="Momento com você 2" onerror="this.src='https://picsum.photos/id/1025/500/600'">
+                </div>
+                <div class="polaroid-caption">Nosso refúgio favorito: o calor do seu abraço 🌊</div>
+              </div>
+              <!-- Foto 3 -->
+              <div class="polaroid-card" onclick="proximaFoto()">
+                <div class="polaroid-img-frame">
+                  <img src="fotos/foto3.jpg" alt="Momento com você 3" onerror="this.src='https://picsum.photos/id/103/500/600'">
+                </div>
+                <div class="polaroid-caption">Cada segundo com você é uma nova aventura ✨</div>
+              </div>
+              <!-- Foto 4 -->
+              <div class="polaroid-card" onclick="proximaFoto()">
+                <div class="polaroid-img-frame">
+                  <img src="fotos/foto4.jpg" alt="Momento com você 4" onerror="this.src='https://picsum.photos/id/1043/500/600'">
+                </div>
+                <div class="polaroid-caption">Onde o tempo para e só existe você e eu 👩‍❤️‍👨</div>
+              </div>
+              <!-- Foto 5 -->
+              <div class="polaroid-card" onclick="proximaFoto()">
+                <div class="polaroid-img-frame">
+                  <img src="fotos/foto5.jpg" alt="Momento com você 5" onerror="this.src='https://picsum.photos/id/1041/500/600'">
+                </div>
+                <div class="polaroid-caption">Dona do meu coração e a minha única rainha... 👑💜</div>
+              </div>
+            </div>
+            <div class="scrapbook-controls">
+              <button class="btn-circular" onclick="anteriorFoto()"><i class="fa-solid fa-chevron-left"></i></button>
+              <span id="foto-indicador" class="foto-indicador">1 / 5</span>
+              <button class="btn-circular" onclick="proximaFoto()"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Lado Direito: A Carta de Amor e o Cronômetro -->
+      <div class="coluna-direita">
+        
+        <!-- A Carta Romântica com efeito de digitação -->
+        <div class="card glass-card letter-card">
+          <div class="card-header">
+            <i class="fa-solid fa-heart-pulse icon-glow"></i>
+            <h3>Minha Declaração</h3>
+          </div>
+          <div class="texto-romantico-container">
+            <div class="texto-romantico" id="mensagem">
+              <!-- Preenchido dinamicamente pelo JS -->
+            </div>
+            <div class="cursor-typing"></div>
+          </div>
+        </div>
+
+        <!-- O Cronômetro de Amor Moderno -->
+        <div class="card glass-card timer-card">
+          <div class="card-header">
+            <i class="fa-solid fa-hourglass-half icon-glow"></i>
+            <h3>Eu te amo há...</h3>
+          </div>
+          <div class="temporizador-grid" id="contador-container">
+            <div class="time-box">
+              <span class="time-number" id="dias">00</span>
+              <span class="time-label">dias</span>
+            </div>
+            <div class="time-box">
+              <span class="time-number" id="horas">00</span>
+              <span class="time-label">horas</span>
+            </div>
+            <div class="time-box">
+              <span class="time-number" id="minutos">00</span>
+              <span class="time-label">minutos</span>
+            </div>
+            <div class="time-box">
+              <span class="time-number" id="segundos">00</span>
+              <span class="time-label">segundos</span>
+            </div>
+          </div>
+          <div class="contador-footer">
+            e contando... cada segundo ao seu lado é um presente 💜
+          </div>
+        </div>
+
+        <!-- Card: Motivos para te amar -->
+        <div class="card glass-card reasons-card">
+          <div class="card-header">
+            <i class="fa-solid fa-wand-magic-sparkles icon-glow"></i>
+            <h3>Motivos para te amar...</h3>
+          </div>
+          <div class="reason-content-box">
+            <p id="reason-text">Clique no botão abaixo para descobrir uma das razões de você ser o meu maior amor... 🥺💜</p>
+          </div>
+          <div class="reason-btn-container">
+            <button class="btn-reason" onclick="gerarMotivo(event)">
+              <i class="fa-solid fa-heart"></i> Revelar Motivo
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Seção do Segredo: Botão que brilha mais quando o mouse chega perto -->
+    <div class="secao-secreta">
+      <div class="glow-container">
+        <button class="botao-secreto" onclick="irParaOJardim()">
+          <span class="btn-secreto-content">
+            <i class="fa-solid fa-key"></i> Entrar no Jardim Secreto 🌷
+          </span>
+          <span class="btn-glow-ring"></span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('Service Worker registrado!', reg.scope))
+          .catch(err => console.error('Erro ao registrar o SW:', err));
+      });
+    }
+  </script>
+
+</body>
+</html>
